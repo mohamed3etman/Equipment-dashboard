@@ -90,7 +90,7 @@ put(wa, r, 7, f"=INDEX(C{r}:F{r},{N['sel']})", fmt='0%', fill=GREY); N["vol"] = 
 gen = [
     ("days", "أيام العمل الشهرية للعيادات", 26, '0', "مجمع يعمل 6 أيام/أسبوع بفترتين"),
     ("ins", "نسبة مرضى التأمين من الإيراد (عيادات + وصفات)", 0.60, '0%', "تقدير سوق جدة لمجمعات الشريحة المتوسطة-العليا"),
-    ("rej", "نسبة الخصومات والرفض التأميني", 0.08, '0.0%', "رفض مطالبات + خصومات عقود؛ يتحسن مع RCM جيد"),
+    ("rej", "نسبة الخصومات والرفض التأميني", 0.12, '0.0%', "متوسط السوق السعودي 15–25% (تقديرات منشورة)؛ افترضنا 12% مع إدارة RCM مركزية وتدقيق قبل الرفع"),
     ("lag", "مدة تحصيل التأمين (أشهر)", 2, '0', "متوسط 60 يوماً بعد الرفع عبر نفيس"),
     ("ins0", "نسبة التأمين في الأشهر الأولى (قبل اكتمال عقود شركات التأمين)", 0.30, '0%', "منشأة جديدة تحتاج 3–6 أشهر لدخول شبكات شركات التأمين"),
     ("insm", "عدد أشهر التشغيل بنسبة التأمين المنخفضة", 6, '0', None),
@@ -261,11 +261,11 @@ for i, v in enumerate([0.0, 0.03, 0.04, 0.05, 0.05, 0.05, 0.05]): put(wa, r, 3 +
 N["own_r"] = r; r += 1
 put(wa, r, 2, "أتعاب إدارة مكين من صافي الإيراد")
 for i, v in enumerate([0.0, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03]): put(wa, r, 3 + i, v, BLUE, '0.0%', fill=YEL)
-wa.cell(r, 3).comment = Comment("مكين تؤجل أتعابها في 2027 لحماية رأس مال المستثمر؛ فريق الإدارة الميداني مُحمّل على الرواتب", "Makeen")
+wa.cell(r, 3).comment = Comment("تُستحق الأتعاب سنوياً لكنها لا تُدفع إطلاقاً قبل استرداد المستثمرين كامل رأس مالهم؛ تتراكم كرصيد مؤجل يُسدد بعد الاسترداد وقبل توزيعات المرحلة 2", "Makeen")
 N["mk_r"] = r; r += 2
 put(wa, r, 2, "سقف حماية المستثمر: حصة المالك + أتعاب مكين لا تتجاوز % من EBITDA السنوي"); put(wa, r, 3, 0.50, BLUE, '0%', fill=YEL, note="في السنوات الضعيفة تنخفض الحصص تلقائياً بدل أن تأكل رأس مال المستثمر"); N["fcap"] = f"$C${r}"; r += 2
 put(wa, r, 2, "المرحلة 1 – حتى استرداد رأس مال المستثمر", bold=True); r += 1
-put(wa, r, 2, "حصة المستثمر من النقد القابل للتوزيع"); put(wa, r, 3, 0.85, BLUE, '0%', fill=YEL); N["t1i"] = f"$C${r}"; r += 1
+put(wa, r, 2, "حصة المستثمر من النقد القابل للتوزيع"); put(wa, r, 3, 1.00, BLUE, '0%', fill=YEL); N["t1i"] = f"$C${r}"; r += 1
 put(wa, r, 2, "حصة مكين"); put(wa, r, 3, f"=1-{N['t1i']}", fmt='0%'); r += 1
 put(wa, r, 2, "المرحلة 2 – بعد الاسترداد", bold=True); r += 1
 put(wa, r, 2, "حصة المستثمر"); put(wa, r, 3, 0.50, BLUE, '0%', fill=YEL); N["t2i"] = f"$C${r}"; r += 1
@@ -533,7 +533,8 @@ section(wp, r, "التدفق النقدي والتوزيعات", 2, 10); r += 1
 pYPO = line("(-) تكاليف ما قبل الافتتاح", f"={M}O{MR['RPO']}", lambda c, i: "=0")
 pYRES = line("(-) احتياطي صيانة واستبدال أجهزة", "=0", lambda c, i: f"=-{c}{pYNR}*{A}{N['mres']}")
 pYAR = line("(-) التغير في ذمم التأمين (2033: تحصيل الرصيد المتبقي)", f"=-{M}C{KAR}", lambda c, i: f"={YC[i-1]}{pYINS}*{A}{N['lag']}/12" if i == 6 else f"=-({c}{pYINS}*{A}{N['lag']}/12-IF({i}=1,{M}$C${KAR},{YC[i-1]}{pYINS}*{A}{N['lag']}/12))")
-pYFCF = line("التدفق النقدي الحر", f"=C{pYNI}+C{pYPO}+C{pYRES}+C{pYAR}", lambda c, i: f"={c}{pYNI}+{c}{pYPO}+{c}{pYRES}+{c}{pYAR}", bold=True, fill=LIGHT)
+pYDEF = r; r += 1  # placeholder row: (+) Makeen fee deferred (filled after waterfall rows exist)
+pYFCF = line("التدفق النقدي الحر", f"=C{pYNI}+C{pYPO}+C{pYRES}+C{pYAR}+C{pYDEF}", lambda c, i: f"={c}{pYNI}+{c}{pYPO}+{c}{pYRES}+{c}{pYAR}+{c}{pYDEF}", bold=True, fill=LIGHT)
 put(wp, r, 2, "نقد أول السنة"); put(wp, r, 3, f"={A}{N['cap']}", GRN, NUM)
 pYOC = r; r += 1
 put(wp, r, 2, "النقد القابل للتوزيع (فوق الحد الأدنى)", bold=True)
@@ -554,9 +555,19 @@ put(wp, r, 2, "توزيع المرحلة 1 (حتى الاسترداد)")
 for i in range(7):
     c = YC[i]; put(wp, r, 3 + i, f"=MIN({c}{pYD},{c}{pWR}/{A}{N['t1i']})", fmt=NUM)
 ysum(r); pWD1 = r; r += 1
-put(wp, r, 2, "توزيع المرحلة 2 (بعد الاسترداد)")
+put(wp, r, 2, "أتعاب مكين المؤجلة – رصيد أول السنة"); put(wp, r, 3, 0, BLUE, NUM); pDB = r; r += 1
+put(wp, r, 2, "سداد أتعاب مكين المؤجلة (بعد الاسترداد فقط)")
 for i in range(7):
-    c = YC[i]; put(wp, r, 3 + i, f"={c}{pYD}-{c}{pWD1}", fmt=NUM)
+    c = YC[i]; put(wp, r, 3 + i, f"=MIN({c}{pYD}-{c}{pWD1},{c}{pDB}+{c}{pYDEF})", fmt=NUM)
+ysum(r); pCU = r; r += 1
+put(wp, r, 2, "أتعاب مكين المؤجلة – رصيد آخر السنة")
+for i in range(7):
+    c = YC[i]; put(wp, r, 3 + i, f"={c}{pDB}+{c}{pYDEF}-{c}{pCU}", fmt=NUM)
+pDE = r; r += 1
+for i in range(1, 7): put(wp, pDB, 3 + i, f"={YC[i-1]}{pDE}", fmt=NUM)
+put(wp, r, 2, "توزيع المرحلة 2 (بعد الاسترداد وسداد المؤجل)")
+for i in range(7):
+    c = YC[i]; put(wp, r, 3 + i, f"={c}{pYD}-{c}{pWD1}-{c}{pCU}", fmt=NUM)
 ysum(r); pWD2 = r; r += 1
 put(wp, r, 2, "رأس المال المتبقي – آخر السنة")
 for i in range(7):
@@ -565,6 +576,10 @@ pWRC = r; r += 1
 for i in range(1, 7): put(wp, pWR, 3 + i, f"={YC[i-1]}{pWRC}", fmt=NUM)
 r += 1
 
+put(wp, pYDEF, 2, "(+) أتعاب مكين المستحقة غير المدفوعة (مؤجلة حتى استرداد المستثمر)")
+for i in range(7):
+    c = YC[i]; put(wp, pYDEF, 3 + i, f"=IF({c}{pWR}>0,{c}{pYMK},0)", fmt=NUM)
+ysum(pYDEF)
 section(wp, r, "عوائد كل طرف", 2, 10); r += 1
 put(wp, r, 2, "المستثمر", bold=True, fill=LIGHT); r += 1
 put(wp, r, 2, "التدفق للمستثمر (سالب = رأس المال)")
@@ -603,8 +618,8 @@ put(wp, r, 2, "مقارنة: عرض الإعلان 40% من صافي الدخل"
 for i in range(7): put(wp, r, 3 + i, f"=MAX(0,{YC[i]}{pYEB})*(1-{A}{N['zak']})*{A}{N['own_ad']}", fmt=NUM)
 ysum(r); pOAD = r; r += 2
 put(wp, r, 2, "مكين", bold=True, fill=LIGHT); r += 1
-put(wp, r, 2, "أتعاب الإدارة")
-for i in range(7): put(wp, r, 3 + i, f"={YC[i]}{pYMK}", fmt=NUM)
+put(wp, r, 2, "أتعاب الإدارة المدفوعة نقداً (الجارية بعد الاسترداد + سداد المؤجل)")
+for i in range(7): put(wp, r, 3 + i, f"={YC[i]}{pYMK}-{YC[i]}{pYDEF}+{YC[i]}{pCU}", fmt=NUM)
 ysum(r); pM1 = r; r += 1
 put(wp, r, 2, "حصة الأرباح (المرحلتان)")
 for i in range(7): put(wp, r, 3 + i, f"={YC[i]}{pWD1}*(1-{A}{N['t1i']})+{YC[i]}{pWD2}*{A}{N['t2m']}", fmt=NUM)
