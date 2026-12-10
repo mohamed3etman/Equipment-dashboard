@@ -42,6 +42,15 @@ function makePres(title) {
     ],
   });
   pres.defineSlideMaster({
+    title: "COVER", background: { color: H.navy },
+    objects: [
+      { image: { path: __dirname + "/../photos/ext_day.jpg", x: 0, y: 0, w: 4.2, h: 5.625, sizing: { type: "cover", w: 4.2, h: 5.625 }, altText: "واجهة مجمع تشافي الطبي" } },
+      { text: { text: "مكين النماء للخدمات المتكاملة وحلول الأعمال", options: { x: 4.6, y: 5.0, w: 4.9, h: 0.3, fontSize: 10, color: H.mint, align: "right", rtlMode: true } } },
+      { placeholder: { options: { name: "title", type: "title", x: 4.6, y: 1.0, w: 4.9, h: 1.9, fontSize: 32, bold: true, color: C.background1, align: "right", valign: "bottom", rtlMode: true, margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "body", type: "body", x: 4.6, y: 3.05, w: 4.9, h: 1.7, fontSize: 15, color: C.accent4, align: "right", valign: "top", rtlMode: true, margin: 0 }, text: "" } },
+    ],
+  });
+  pres.defineSlideMaster({
     title: "CONTENT", background: { color: H.white }, margin: [0.5, 0.5, 0.5, 0.5],
     objects: [
       { text: { text: "مجمع تشافي الطبي | سري", options: { x: 5.5, y: 5.2, w: 4, h: 0.3, fontSize: 9, color: H.grey, align: "right", rtlMode: true } } },

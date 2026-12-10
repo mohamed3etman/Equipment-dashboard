@@ -15,7 +15,7 @@ const { H, R, SN, YRS, A, M, icon, makePres, makeHelpers, finish } = require("./
 
   // 1 Title
   sec("المقدمة");
-  let s = pres.addSlide({ masterName: "DARK", sectionTitle: "المقدمة" });
+  let s = pres.addSlide({ masterName: "COVER", sectionTitle: "المقدمة" });
   s.addText("شراكة لتشغيل مجمع تشافي الطبي", { placeholder: "title" });
   s.addText("مقترح إدارة وتشغيل لمدة 7 سنوات (2027–2033) مقدّم إلى مالك المجمع\nديسمبر 2026", { placeholder: "body" });
   s.addNotes("افتتاح: الهدف تحويل أصل مجهّز ومتوقف إلى مجمع يعمل ويحقق دخلاً للمالك من 2028، دون أن يضخ المالك أي أموال إضافية.");

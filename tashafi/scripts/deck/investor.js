@@ -15,7 +15,7 @@ const { H, R, SN, YRS, A, M, icon, makePres, makeHelpers, finish } = require("./
 
   // 1 Title
   sec("المقدمة");
-  let s = pres.addSlide({ masterName: "DARK", sectionTitle: "المقدمة" });
+  let s = pres.addSlide({ masterName: "COVER", sectionTitle: "المقدمة" });
   s.addText("فرصة استثمارية في مجمع طبي جاهز بجدة", { placeholder: "title" });
   s.addText("مجمع تشافي الطبي، شارع الأمير سلطان\n4.5 مليون ريال | 9 حصص × 500 ألف | ديسمبر 2026", { placeholder: "body" });
 
@@ -52,8 +52,16 @@ const { H, R, SN, YRS, A, M, icon, makePres, makeHelpers, finish } = require("./
     T(s, k, { x: 8.0, y: y + 0.04, w: 1.4, h: 0.46, size: 13, bold: true, color: C.accent1, valign: "middle" });
     T(s, v, { x: 4.7, y: y + 0.04, w: 3.3, h: 0.46, size: 12, valign: "middle" });
   });
-  photo(s, "ext_facade", 2.5, 1.15, 1.95, 3.75, "الواجهة الخارجية");
-  photo(s, "ext_entrance", 0.45, 1.15, 1.95, 3.75, "مدخل الصيدلية");
+  photo(s, "ext_day", 0.45, 1.15, 4.0, 3.75, "واجهة المجمع على شارع الأمير سلطان");
+
+  // L1b street view
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "المجمع" });
+  s.addText("الإطلالة: واجهة مباشرة على محور تجاري نشط", { placeholder: "title" });
+  photo(s, "view_street", 0.45, 1.15, 5.9, 3.85, "المنظر من داخل المجمع");
+  box(s, 6.55, 1.15, 2.95, 3.85, C.background2);
+  T(s, "ما يراه المريض والمارّ", { x: 6.7, y: 1.3, w: 2.65, h: 0.45, size: 15, bold: true, color: C.accent1 });
+  bullets(s, ["إطلالة مباشرة على شارع الأمير سلطان", "مطاعم ومحلات تجارية مجاورة تجذب حركة يومية", "مواقف سيارات أمامية", "واجهات زجاجية تمنح ظهوراً عالياً للعلامة"],
+    { x: 6.7, y: 1.8, w: 2.65, h: 3.0, size: 12 });
 
   // L2 floors table
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "المجمع" });
